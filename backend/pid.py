@@ -1,13 +1,12 @@
-import math
-
 class PID:
     def __init__(self, Kp, Ki, Kd, tau_d, u_min, u_max, Kb=1.0, derivative_on_measurement=True):
         self.Kp = Kp
         self.Ki = Ki
         self.Kd = Kd
-        self.tau_d = tau_d
+        self.tau_d = max(tau_d, 1e-6)  # prevent division by zero
         self.u_min = u_min
         self.u_max = u_max
+        self.Kb = Kb
         self.dom = derivative_on_measurement
         self.reset()
     
@@ -39,7 +38,7 @@ class PID:
         u_unsat = self.Kp * e + self.Ki * self.integral + d_term
 
         # Saturation
-        u_sat = max(self.uMin, min(self.uMax, u_unsat))
+        u_sat = max(self.u_min, min(self.u_max, u_unsat))
 
         # Anti-windup
         aw = self.Kb * (u_sat - u_unsat)
