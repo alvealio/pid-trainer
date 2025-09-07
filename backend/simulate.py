@@ -1,6 +1,6 @@
 import numpy as np
-from pid import PID
-from process_models import DeadTimeBuffer, fopdt, sopdt, integrator
+from .pid import PID
+from .process_models import DeadTimeBuffer, fopdt, sopdt, integrator
 
 def run_sim(req):
     t = np.arange(0.0, req.t_end + req.dt, req.dt)
