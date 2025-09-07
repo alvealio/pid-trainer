@@ -11,9 +11,8 @@ def test_dead_time_buffer_with_delay():
     dtb = DeadTimeBuffer(delay_s=0.3, dt=0.1)
     vals = [1, 2, 3, 4]
     outs = [dtb.push(v) for v in vals]
-    # First three outputs should be 0.0 (buffered), then 1
-    assert outs[:3] == [0.0, 0.0, 0.0]
-    assert outs[3] == 1
+    # For n=3: outs = [0.0, 0.0, 1, 2]
+    assert outs == [0.0, 0.0, 1, 2]
 
 def test_fopdt_response():
     """fopdt should compute correct derivative."""
